@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1763802000-init-tracks-001
+      author: Aydar Khalilov
+      preConditions:
+        - tableExists:
+            tableName: tracks
+        - onFail: MARK_RAN
+      changes:
+        - insert:
+            tableName: tracks
+            columns:
+              - column:
+                  name: title
+                  value: "Bohemian Rhapsody"
+              - column:
+                  name: artist
+                  value: "Queen"
+              - column:
+                  name: album
+                  value: "A Night at the Opera"
+              - column:
+                  name: duration
+                  value: '354'
+              - column:
+                  name: object_id
+                  value: "550e8400-e29b-41d4-a716-446655440000"
+              - column:
+                  name: file_format
+                  value: "mp3"
+              - column:
+                  name: created_at
+                  value: "2024-01-15T10:30:00Z"
+
+        - insert:
+            tableName: tracks
+            columns:
+              - column:
+                  name: title
+                  value: "Hotel California"
+              - column:
+                  name: artist
+                  value: "Eagles"
+              - column:
+                  name: album
+                  value: "Hotel California"
+              - column:
+                  name: duration
+                  value: '391'
+              - column:
+                  name: object_id
+                  value: "6ba7b811-9dad-11d1-80b4-00c04fd430c8"
+              - column:
+                  name: file_format
+                  value: "mp3"
+              - column:
+                  name: created_at
+                  value: "2024-01-15T10:35:00Z"
+
+        - insert:
+            tableName: tracks
+            columns:
+              - column:
+                  name: title
+                  value: "Sweet Child O' Mine"
+              - column:
+                  name: artist
+                  value: "Guns N' Roses"
+              - column:
+                  name: album
+                  value: "Appetite for Destruction"
+              - column:
+                  name: duration
+                  value: '356'
+              - column:
+                  name: object_id
+                  value: "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+              - column:
+                  name: file_format
+                  value: "mp3"
+              - column:
+                  name: created_at
+                  value: "2024-01-15T10:40:00Z"

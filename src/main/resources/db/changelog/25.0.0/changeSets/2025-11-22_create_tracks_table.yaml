@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1763802000-tracks-001
+      author: Aydar Khalilov
+      preConditions:
+        - not:
+            - tableExists:
+                tableName: tracks
+        - onFail: MARK_RAN
+      changes:
+        - createTable:
+            tableName: tracks
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: artist
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: album
+                  type: VARCHAR(255)
+              - column:
+                  name: duration
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: object_id
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: file_format
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMPTZ
+                  constraints:
+                    nullable: false

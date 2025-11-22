@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      relativeToChangelogFile: true
+      file: changeSets/2025-11-22_create_tracks_table.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: changeSets/2025-11-22_insert_tracks_table.yaml

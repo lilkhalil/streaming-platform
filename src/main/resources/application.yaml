@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: streaming-platform
+  main:
+    web-application-type: servlet
+    banner-mode: off
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+server:
+  servlet:
+    context-path: /api

@@ -1,0 +1,136 @@
+openapi: 3.0.0
+info:
+  title: Music Streaming Platform API
+  description: API for music streaming service
+  version: 25.0.0
+servers:
+  - url: http://localhost:8080
+    description: Development server
+
+tags:
+  - name: tracks
+    description: Track metadata operations
+  - name: stream
+    description: Audio streaming operations
+
+paths:
+  /tracks:
+    get:
+      tags:
+        - tracks
+      summary: Get all tracks
+      description: Returns metadata for all available tracks
+      operationId: getAllTracks
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Track'
+        '500':
+          description: Internal server error
+
+  /tracks/{id}:
+    get:
+      tags:
+        - tracks
+      summary: Get track by ID
+      description: Returns metadata for specific track
+      operationId: getTrackById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Track'
+        '404':
+          description: Track not found
+        '500':
+          description: Internal server error
+
+  /stream/{objectId}:
+    get:
+      tags:
+        - stream
+      summary: Stream audio file
+      description: Returns audio file for streaming by objectId
+      operationId: streamTrack
+      parameters:
+        - name: objectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Audio file stream
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Audio file not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    Track:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        title:
+          type: string
+          example: "Bohemian Rhapsody"
+        artist:
+          type: string
+          example: "Queen"
+        album:
+          type: string
+          example: "A Night at the Opera"
+        duration:
+          type: integer
+          description: Duration in seconds
+          example: 354
+        objectId:
+          type: string
+          description: File identifier for streaming
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        fileFormat:
+          type: string
+          example: "mp3"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Not Found"
+        message:
+          type: string
+          example: "Track not found with id: 1"
+        timestamp:
+          type: string
+          format: date-time
+        path:
+          type: string
+          example: "/api/tracks/1"
